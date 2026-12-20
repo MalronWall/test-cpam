@@ -1,0 +1,597 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: system-ui, sans-serif;
+  color: #302748;
+  background: #f7f4fc;
+  color-scheme: light;
+}
+
+body {
+  margin: 0 auto;
+  width: min(100%, 560px);
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 23% 77%;
+  padding: 0 clamp(12px, 4vw, 22px);
+  --u: min(1dvh, 2.56vw);
+}
+
+header {
+  --toolbar-button-size: clamp(44px, calc(5.8 * var(--u)), 52px);
+  --toolbar-width: calc(2 * var(--toolbar-button-size) + 8px);
+  display: grid;
+  grid-template-columns: var(--toolbar-width) minmax(0, 1fr) var(--toolbar-width);
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  min-height: 0;
+}
+
+.toolbar {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar .icon-button {
+  width: var(--toolbar-button-size);
+  height: var(--toolbar-button-size);
+  padding: 0;
+}
+
+h1 {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: clamp(14px, min(calc(2.6 * var(--u)), 4.7vw), 26px);
+  letter-spacing: -.6px;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.signature {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  text-align: center;
+  margin: 3px 0 0;
+  font-size: clamp(11px, calc(1.75 * var(--u)), 18px);
+  color: #6a607a;
+}
+
+.signature a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: clamp(32px, calc(5.5 * var(--u)), 48px);
+  height: clamp(32px, calc(5.5 * var(--u)), 48px);
+  min-height: 0;
+  flex-shrink: 0;
+  background: #eae3f5;
+  color: #594584;
+}
+
+.icon-button svg {
+  width: 58%;
+  height: 58%;
+}
+
+main {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 24% 76%;
+}
+
+.entry {
+  text-align: center;
+  align-self: center;
+  min-height: 0;
+}
+
+.entry label {
+  display: block;
+  font-size: clamp(12px, calc(2.1 * var(--u)), 20px);
+  font-weight: 650;
+  margin-bottom: calc(1.2 * var(--u));
+}
+
+.input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: min(100%, 290px);
+  margin: auto;
+}
+
+input[type="number"],
+select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #c8bbdb;
+  background: #fff;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: inherit;
+}
+
+#number {
+  font-size: clamp(16px, calc(3.3 * var(--u)), 30px);
+  font-weight: 650;
+  text-align: center;
+  appearance: textfield;
+  padding: 0 8px;
+  height: clamp(32px, calc(5.5 * var(--u)), 48px);
+}
+
+#number::-webkit-inner-spin-button,
+#number::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid #9275c9;
+  outline-offset: 3px;
+}
+
+.hint {
+  color: #6a607a;
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.error {
+  font-size: 12px;
+  color: #a3213e;
+  margin: 4px 0 0;
+}
+
+.error:empty {
+  display: none;
+}
+
+.stage {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 24% 76%;
+  justify-items: center;
+  align-items: center;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+.speech {
+  position: relative;
+  z-index: 1;
+  border: 2px solid #d5c6e8;
+  background: white;
+  border-radius: 22px;
+  padding: calc(1.5 * var(--u)) calc(2.2 * var(--u));
+  min-width: min(155px, 100%);
+  max-width: 100%;
+  text-align: center;
+  box-shadow: 0 5px 0 #e8e0f1;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: calc(50% - 8px);
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  background: white;
+  border-right: 2px solid #d5c6e8;
+  border-bottom: 2px solid #d5c6e8;
+}
+
+#result {
+  display: block;
+  font-size: clamp(17px, calc(3.8 * var(--u)), 36px);
+  overflow-wrap: anywhere;
+}
+
+.wizard-slot {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.wizard {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 320 / 350), 460px);
+  aspect-ratio: 320 / 350;
+  transform-origin: 50% 90%;
+}
+
+.wizard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#wizard-hitbox {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wizard:focus-within {
+  outline-offset: 3px;
+}
+
+.wizard:has(#wizard-hitbox:focus-visible) {
+  outline: 3px solid #9275c9;
+  border-radius: 12px;
+}
+
+.wizard.idle {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.wizard.thinking {
+  animation: ponder .8s ease-in-out infinite;
+}
+
+.wizard.result {
+  animation: celebrate .45s ease-out;
+}
+
+.wizard.laughing {
+  animation: laugh .22s ease-in-out infinite alternate;
+}
+
+@keyframes laugh {
+  from {
+    transform: rotate(-2deg) translateY(-2px);
+  }
+
+  to {
+    transform: rotate(2deg) translateY(-8px);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ponder {
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes celebrate {
+  40% {
+    transform: translateY(-12px) scale(1.035);
+  }
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: var(--color);
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  animation: burst 1.35s ease-out both;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.3);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--angle)) scale(1);
+  }
+
+  80% {
+    opacity: .8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--angle)) scale(.6);
+  }
+}
+
+.secondary {
+  background: #eae3f5;
+  color: #594584;
+  padding: 10px 16px;
+}
+
+.primary {
+  background: #594584;
+  color: white;
+  padding: 10px 16px;
+}
+
+dialog {
+  width: min(94%, 450px);
+  max-height: 94dvh;
+  border: 1px solid #d5c6e8;
+  border-radius: 20px;
+  padding: clamp(12px, 4vw, 22px);
+  color: inherit;
+  background: #fff;
+}
+
+dialog::backdrop {
+  background: #241a3f77;
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.limits input {
+  margin-top: 5px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+}
+
+.option input {
+  width: 19px;
+  height: 19px;
+  accent-color: #594584;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.animation-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.delay-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.delay-label input {
+  width: 68px;
+  padding: 7px;
+}
+
+.delay-label input:disabled {
+  opacity: .45;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.filter-label {
+  display: block;
+  margin: 12px 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.results-table {
+  max-height: 45dvh;
+  overflow: auto;
+  border: 1px solid #eae3f5;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 8px 7px;
+  border-bottom: 1px solid #eae3f5;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #f0ebf7;
+}
+
+th:nth-child(2),
+th:nth-child(3),
+td:nth-child(2),
+td:nth-child(3) {
+  text-align: center;
+}
+
+.check {
+  width: 19px;
+  height: 19px;
+  display: block;
+  margin: auto;
+  color: #258054;
+}
+
+.check.no {
+  color: #968ba8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wizard {
+    animation: none !important;
+  }
+
+  .star {
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
+    animation: star-fade 1.35s linear both;
+  }
+}
+
+@keyframes star-fade {
+  0%, 75% {
+    opacity: .9;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.wizard.idle #wizard-hitbox {
+  clip-path: polygon(
+    51.2% 1.7%, 49.1% 1.7%, 46.2% 3.1%, 40.9% 9.7%,
+    35.9% 18.9%, 33.4% 26.6%, 26.6% 28.0%, 23.1% 30.0%,
+    23.1% 31.4%, 25.0% 32.9%, 30.3% 34.3%, 31.2% 38.9%,
+    28.1% 41.7%, 28.4% 44.9%, 30.3% 46.6%, 32.8% 47.1%,
+    33.1% 49.7%, 37.8% 53.7%, 29.7% 57.4%, 24.4% 62.0%,
+    18.8% 71.4%, 18.8% 73.7%, 20.0% 75.7%, 21.9% 76.6%,
+    25.0% 76.3%, 26.9% 74.6%, 30.3% 68.0%, 32.8% 66.0%,
+    26.9% 86.6%, 29.1% 87.7%, 26.2% 91.4%, 29.4% 93.4%,
+    35.0% 92.9%, 36.6% 88.6%, 42.8% 89.4%, 60.3% 88.6%,
+    61.9% 92.9%, 64.4% 93.4%, 68.4% 93.1%, 70.6% 91.4%,
+    67.8% 87.7%, 70.0% 86.6%, 63.7% 65.1%, 72.5% 65.7%,
+    76.2% 64.3%, 80.0% 61.1%, 80.9% 57.1%, 79.4% 54.9%,
+    87.8% 34.6%, 87.2% 33.1%, 85.6% 33.7%, 77.2% 54.6%,
+    75.3% 54.6%, 71.9% 57.4%, 68.8% 58.0%, 59.1% 54.0%,
+    61.9% 50.3%, 63.7% 49.7%, 64.4% 47.4%, 68.4% 44.9%,
+    68.8% 42.0%, 66.9% 39.7%, 66.6% 34.3%, 72.5% 32.3%,
+    73.4% 30.0%, 71.6% 28.6%, 63.4% 26.3%, 54.7% 4.9%
+  );
+}
+
+.wizard.thinking #wizard-hitbox {
+  clip-path: polygon(
+    51.2% 1.7%, 49.1% 1.7%, 46.2% 3.1%, 40.9% 9.7%,
+    35.9% 18.9%, 33.4% 26.6%, 26.6% 28.0%, 23.1% 30.0%,
+    23.1% 31.4%, 25.0% 32.9%, 30.3% 34.3%, 31.2% 38.9%,
+    28.1% 41.7%, 28.4% 44.9%, 30.3% 46.6%, 32.8% 47.1%,
+    33.1% 49.7%, 37.8% 53.7%, 33.8% 56.0%, 29.4% 65.1%,
+    30.9% 72.6%, 26.9% 86.6%, 29.1% 87.7%, 26.2% 90.6%,
+    26.9% 92.3%, 29.4% 93.4%, 35.0% 92.9%, 36.6% 88.6%,
+    42.8% 89.4%, 60.3% 88.6%, 61.9% 92.9%, 67.5% 93.4%,
+    70.6% 91.4%, 67.8% 87.7%, 70.0% 86.6%, 68.1% 79.4%,
+    74.1% 81.7%, 75.6% 81.4%, 75.0% 80.0%, 67.2% 76.9%,
+    66.2% 72.9%, 68.8% 68.0%, 68.1% 63.7%, 63.1% 55.7%,
+    58.8% 53.7%, 62.2% 50.0%, 63.7% 49.7%, 64.4% 47.4%,
+    68.4% 44.9%, 68.8% 42.0%, 66.9% 39.7%, 66.6% 34.3%,
+    72.5% 32.3%, 73.4% 30.0%, 71.6% 28.6%, 63.4% 26.3%,
+    54.7% 4.9%
+  );
+}
+
+.wizard.result #wizard-hitbox {
+  clip-path: polygon(
+    51.2% 1.7%, 49.1% 1.7%, 46.2% 3.1%, 40.9% 9.7%,
+    35.9% 18.9%, 33.4% 26.6%, 26.6% 28.0%, 23.1% 30.0%,
+    23.1% 31.4%, 25.0% 32.9%, 30.3% 34.3%, 31.2% 38.9%,
+    28.1% 41.7%, 28.4% 44.9%, 30.3% 46.6%, 32.8% 47.1%,
+    33.1% 49.7%, 37.8% 53.7%, 36.9% 54.0%, 30.0% 50.9%,
+    19.7% 42.9%, 16.2% 42.6%, 13.4% 45.1%, 13.8% 48.3%,
+    16.9% 51.7%, 24.7% 57.1%, 34.1% 61.7%, 26.9% 86.6%,
+    29.1% 87.7%, 26.2% 91.4%, 29.4% 93.4%, 35.0% 92.9%,
+    36.6% 88.6%, 42.8% 89.4%, 60.3% 88.6%, 61.9% 92.9%,
+    64.4% 93.4%, 68.4% 93.1%, 70.6% 91.4%, 67.8% 87.7%,
+    70.0% 86.6%, 62.5% 61.4%, 73.1% 52.6%, 80.6% 43.1%,
+    80.9% 40.0%, 79.4% 38.0%, 88.1% 20.0%, 87.5% 18.6%,
+    85.9% 19.1%, 77.8% 37.1%, 73.8% 38.3%, 69.1% 44.3%,
+    68.4% 41.1%, 66.9% 39.7%, 66.6% 34.3%, 72.5% 32.3%,
+    73.4% 30.0%, 71.6% 28.6%, 63.4% 26.3%, 54.7% 4.9%
+  );
+}
+
+.wizard.laughing #wizard-hitbox {
+  clip-path: polygon(
+    51.2% 1.7%, 49.1% 1.7%, 46.2% 3.1%, 40.9% 9.7%,
+    35.9% 18.9%, 33.4% 26.6%, 26.6% 28.0%, 23.1% 30.0%,
+    23.1% 31.4%, 25.0% 32.9%, 30.3% 34.3%, 31.2% 38.9%,
+    28.4% 41.1%, 28.1% 44.0%, 29.1% 45.7%, 33.1% 48.6%,
+    31.9% 53.1%, 33.8% 53.7%, 35.6% 51.7%, 37.8% 53.7%,
+    32.8% 56.0%, 30.3% 58.3%, 28.1% 62.3%, 28.1% 66.6%,
+    30.9% 72.6%, 26.9% 86.6%, 29.1% 87.7%, 26.2% 91.4%,
+    29.4% 93.4%, 35.0% 92.9%, 36.6% 88.6%, 42.8% 89.4%,
+    60.3% 88.6%, 61.9% 92.9%, 64.4% 93.4%, 68.4% 93.1%,
+    70.6% 91.4%, 67.8% 87.7%, 70.0% 86.6%, 63.4% 64.6%,
+    73.1% 64.9%, 80.0% 61.1%, 80.9% 57.1%, 79.4% 54.9%,
+    87.8% 34.6%, 87.2% 33.1%, 85.6% 33.7%, 77.2% 54.6%,
+    75.3% 54.6%, 71.2% 57.1%, 67.5% 57.1%, 59.1% 54.0%,
+    60.9% 51.7%, 62.5% 53.7%, 64.7% 53.1%, 64.7% 51.4%,
+    63.4% 50.0%, 64.1% 48.3%, 67.5% 46.0%, 68.8% 44.0%,
+    68.4% 41.1%, 66.9% 39.7%, 66.6% 34.3%, 72.5% 32.3%,
+    73.4% 30.0%, 71.6% 28.6%, 63.4% 26.3%, 54.7% 4.9%
+  );
+}

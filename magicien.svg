@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 350" width="320" height="350">
+  <defs>
+    <ellipse cx="156" cy="329" rx="99" ry="12" fill="#dcd5ec" id="part-0" />
+    <path d="M123 286 L111 324 Q91 329 86 319 L100 302 L108 272 M189 286 L200 324 Q220 329 225 319 L211 302 L202 272" fill="#362c57" stroke="#29223e" stroke-width="4" stroke-linejoin="round" id="part-1" />
+    <path d="M118 192 Q155 179 192 192 L223 302 Q156 322 88 302 Z" fill="#6651a4" stroke="#382c64" stroke-width="4" stroke-linejoin="round" id="part-2" />
+    <path d="M140 196 L155 282 L171 196" fill="#fff2d6" stroke="#4b3978" stroke-width="3" id="part-3" />
+    <path d="M99 264 Q155 280 211 264 L215 278 Q155 294 95 278 Z" fill="#3b2b62" id="part-4" />
+    <rect x="143" y="267" width="26" height="18" rx="4" fill="#f1c96a" stroke="#91652d" stroke-width="2" id="part-5" />
+    <path d="M149 272 H163 V280 H149 Z" fill="#3b2b62" id="part-6" />
+    <path d="M104 297 Q155 314 207 297" fill="none" stroke="#c5a5ee" stroke-width="4" id="part-7" />
+    <g stroke-linecap="round" stroke-linejoin="round" id="part-8">
+      <path d="M119 204 Q87 219 76 251" fill="none" stroke="#382c64" stroke-width="28" />
+      <path d="M119 204 Q87 219 76 251" fill="none" stroke="#6651a4" stroke-width="20" />
+      <circle cx="74" cy="255" r="13" fill="#f2bd99" stroke="#8c5c50" stroke-width="2" />
+      <path d="M192 204 Q228 230 246 205" fill="none" stroke="#382c64" stroke-width="28" />
+      <path d="M192 204 Q228 230 246 205" fill="none" stroke="#6651a4" stroke-width="20" />
+      <path d="M246 207 L278 120" stroke="#513847" stroke-width="7" />
+      <path d="M273 135 L278 120" stroke="#f1c96a" stroke-width="7" />
+      <circle cx="245" cy="206" r="13" fill="#f2bd99" stroke="#8c5c50" stroke-width="2" />
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" id="part-9">
+      <path d="M119 206 Q89 252 144 262 M192 205 Q227 251 177 255" fill="none" stroke="#382c64" stroke-width="28" />
+      <path d="M119 206 Q89 252 144 262 M192 205 Q227 251 177 255" fill="none" stroke="#6651a4" stroke-width="20" />
+      <path d="M177 255 L240 284" stroke="#513847" stroke-width="6" />
+      <path d="M232 280 L240 284" stroke="#f1c96a" stroke-width="6" />
+      <circle cx="176" cy="254" r="12" fill="#f2bd99" stroke="#8c5c50" stroke-width="2" />
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round" id="part-10">
+      <path d="M118 204 Q82 190 58 165 M192 204 Q224 181 246 145" fill="none" stroke="#382c64" stroke-width="28" />
+      <path d="M118 204 Q82 190 58 165 M192 204 Q224 181 246 145" fill="none" stroke="#6651a4" stroke-width="20" />
+      <circle cx="57" cy="163" r="13" fill="#f2bd99" stroke="#8c5c50" stroke-width="2" />
+      <path d="M246 146 L279 69" stroke="#513847" stroke-width="7" />
+      <path d="M273 83 L279 69" stroke="#f1c96a" stroke-width="7" />
+      <circle cx="245" cy="146" r="13" fill="#f2bd99" stroke="#8c5c50" stroke-width="2" />
+    </g>
+    <path d="M101 132 Q88 89 155 85 Q220 85 213 143 L203 174 H108 Z" fill="#654331" stroke="#493225" stroke-width="3" id="part-11" />
+    <circle cx="104" cy="151" r="13" fill="#f2bd99" stroke="#8c5c50" stroke-width="2" id="part-12" />
+    <circle cx="207" cy="151" r="13" fill="#f2bd99" stroke="#8c5c50" stroke-width="2" id="part-13" />
+    <rect x="143" y="181" width="26" height="24" rx="8" fill="#e6a783" stroke="#8c5c50" stroke-width="2" id="part-14" />
+    <ellipse cx="155" cy="145" rx="52" ry="54" fill="#ffd2ad" stroke="#8c5c50" stroke-width="3" id="part-15" />
+    <path d="M106 127 Q102 103 127 101 Q151 95 167 104 Q181 94 204 117 L205 136 L194 120 Q163 137 130 116 Q119 124 106 127Z" fill="#654331" id="part-16" />
+    <path d="M107 103 Q118 51 149 14 Q164 1 173 17 L205 101" fill="#6651a4" stroke="#382c64" stroke-width="4" stroke-linejoin="round" id="part-17" />
+    <path d="M118 79 Q155 89 194 79 L203 103 Q156 116 108 103 Z" fill="#382c64" id="part-18" />
+    <rect x="143" y="84" width="25" height="21" rx="4" fill="#f1c96a" stroke="#91652d" stroke-width="2" id="part-19" />
+    <rect x="150" y="90" width="11" height="9" rx="1" fill="#382c64" id="part-20" />
+    <ellipse cx="155" cy="108" rx="79" ry="15" fill="#6651a4" stroke="#382c64" stroke-width="4" id="part-21" />
+    <path d="M151 30 L155 42 L168 42 L158 49 L162 62 L151 54 L140 62 L144 49 L134 42 L147 42Z" fill="#f1c96a" id="part-22" />
+    <g fill="#392a32" id="part-23">
+      <path d="M124 138 Q132 127 141 138 M169 138 Q178 127 186 138" fill="none" stroke="#654331" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="133" cy="146" rx="5" ry="8" />
+      <ellipse cx="177" cy="146" rx="5" ry="8" />
+      <ellipse cx="121" cy="163" rx="8" ry="4" fill="#ee9a91" />
+      <ellipse cx="189" cy="163" rx="8" ry="4" fill="#ee9a91" />
+      <path d="M136 165 Q155 176 174 165 Q170 188 155 188 Q140 188 136 165Z" />
+      <path d="M147 182 Q155 174 163 182 L160 185 H150Z" fill="#ed8e91" />
+    </g>
+    <g stroke-linecap="round" id="part-24">
+      <path d="M124 137 L141 132 M168 131 L186 137" stroke="#654331" stroke-width="3" />
+      <ellipse cx="138" cy="146" rx="5" ry="7" fill="#392a32" />
+      <ellipse cx="182" cy="146" rx="5" ry="7" fill="#392a32" />
+      <path d="M141 174 Q151 169 161 173" fill="none" stroke="#392a32" stroke-width="3" />
+      <path d="M116 254 Q134 237 141 199" fill="none" stroke="#382c64" stroke-width="26" />
+      <path d="M116 254 Q134 237 141 199" fill="none" stroke="#6651a4" stroke-width="19" />
+      <path d="M133 200 Q128 189 133 181 L137 166 Q140 161 144 166 L142 183 Q153 180 155 189 Q157 198 148 203Z" fill="#f2bd99" stroke="#8c5c50" stroke-width="2" stroke-linejoin="round" />
+    </g>
+    <g fill="#392a32" id="part-25">
+      <path d="M123 133 Q132 122 142 131 M168 131 Q178 122 187 133" fill="none" stroke="#654331" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="133" cy="145" rx="6" ry="9" />
+      <ellipse cx="177" cy="145" rx="6" ry="9" />
+      <path d="M134 165 Q155 171 176 165 Q171 191 155 191 Q139 191 134 165Z" />
+      <path d="M144 168 H166 L163 173 H147Z" fill="white" />
+      <path d="M146 186 Q155 177 164 186" fill="#ed8e91" />
+    </g>
+    <path d="M153 153 Q147 160 157 161" fill="none" stroke="#b77c65" stroke-width="2" stroke-linecap="round" id="part-26" />
+    <g fill="#e2a840" id="part-27">
+      <path d="M279 37 L284 54 L301 59 L284 64 L279 81 L274 64 L257 59 L274 54Z" />
+      <path d="M244 61 L247 71 L257 74 L247 77 L244 87 L241 77 L231 74 L241 71Z" />
+      <path d="M303 96 L306 106 L316 109 L306 112 L303 122 L300 112 L290 109 L300 106Z" />
+    </g>
+    <g id="laugh-face" stroke-linecap="round">
+      <path d="M124 136 Q133 128 142 136 M168 136 Q177 128 186 136" fill="none" stroke="#654331" stroke-width="3"/>
+      <path d="M123 149 Q133 139 143 149 M167 149 Q177 139 187 149" fill="none" stroke="#392a32" stroke-width="4"/>
+      <ellipse cx="121" cy="164" rx="8" ry="4" fill="#ee9a91"/>
+      <ellipse cx="189" cy="164" rx="8" ry="4" fill="#ee9a91"/>
+      <path d="M130 163 Q155 173 180 163 Q174 194 155 194 Q136 194 130 163Z" fill="#392a32"/>
+      <path d="M137 167 Q155 174 173 167 L170 174 Q155 179 140 174Z" fill="#fff"/>
+      <path d="M145 188 Q155 178 165 188 Q155 193 145 188Z" fill="#ed8e91"/>
+      <g fill="#89cef0" stroke="#5596cb" stroke-width="1.5">
+        <path d="M117 149 Q105 152 101 160 Q98 167 105 168 Q112 168 117 149Z"/>
+        <path d="M193 149 Q205 152 209 160 Q212 167 205 168 Q198 168 193 149Z"/>
+        <path d="M111 173 Q101 180 103 186 Q107 191 112 185 Q114 181 111 173Z"/>
+        <path d="M199 173 Q209 180 207 186 Q203 191 198 185 Q196 181 199 173Z"/>
+      </g>
+    </g>
+    <g id="laugh-arms" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M119 204 Q87 226 122 253 M192 204 Q226 225 246 205" fill="none" stroke="#382c64" stroke-width="28"/>
+      <path d="M119 204 Q87 226 122 253 M192 204 Q226 225 246 205" fill="none" stroke="#6651a4" stroke-width="20"/>
+      <ellipse cx="129" cy="254" rx="15" ry="12" fill="#f2bd99" stroke="#8c5c50" stroke-width="2"/>
+      <path d="M246 207 L278 120" stroke="#513847" stroke-width="7"/>
+      <path d="M273 135 L278 120" stroke="#f1c96a" stroke-width="7"/>
+      <circle cx="245" cy="206" r="13" fill="#f2bd99" stroke="#8c5c50" stroke-width="2"/>
+    </g>
+  </defs>
+  <view id="idle" viewBox="0 0 320 350" />
+  <g transform="translate(0 0)">
+    <use href="#part-0" />
+    <use href="#part-1" />
+    <use href="#part-2" />
+    <use href="#part-3" />
+    <use href="#part-4" />
+    <use href="#part-5" />
+    <use href="#part-6" />
+    <use href="#part-7" />
+    <use href="#part-8" />
+    <use href="#part-11" />
+    <use href="#part-12" />
+    <use href="#part-13" />
+    <use href="#part-14" />
+    <use href="#part-15" />
+    <use href="#part-16" />
+    <use href="#part-17" />
+    <use href="#part-18" />
+    <use href="#part-19" />
+    <use href="#part-20" />
+    <use href="#part-21" />
+    <use href="#part-22" />
+    <use href="#part-23" />
+    <use href="#part-26" />
+  </g>
+  <view id="thinking" viewBox="0 350 320 350" />
+  <g transform="translate(0 350)">
+    <use href="#part-0" />
+    <use href="#part-1" />
+    <use href="#part-2" />
+    <use href="#part-3" />
+    <use href="#part-4" />
+    <use href="#part-5" />
+    <use href="#part-6" />
+    <use href="#part-7" />
+    <use href="#part-9" />
+    <use href="#part-11" />
+    <use href="#part-12" />
+    <use href="#part-13" />
+    <use href="#part-14" />
+    <use href="#part-15" />
+    <use href="#part-16" />
+    <use href="#part-17" />
+    <use href="#part-18" />
+    <use href="#part-19" />
+    <use href="#part-20" />
+    <use href="#part-21" />
+    <use href="#part-22" />
+    <use href="#part-24" />
+    <use href="#part-26" />
+  </g>
+  <view id="result" viewBox="0 700 320 350" />
+  <g transform="translate(0 700)">
+    <use href="#part-0" />
+    <use href="#part-1" />
+    <use href="#part-2" />
+    <use href="#part-3" />
+    <use href="#part-4" />
+    <use href="#part-5" />
+    <use href="#part-6" />
+    <use href="#part-7" />
+    <use href="#part-10" />
+    <use href="#part-11" />
+    <use href="#part-12" />
+    <use href="#part-13" />
+    <use href="#part-14" />
+    <use href="#part-15" />
+    <use href="#part-16" />
+    <use href="#part-17" />
+    <use href="#part-18" />
+    <use href="#part-19" />
+    <use href="#part-20" />
+    <use href="#part-21" />
+    <use href="#part-22" />
+    <use href="#part-25" />
+    <use href="#part-26" />
+    <use href="#part-27" />
+  </g>
+  <view id="laughing" viewBox="0 1050 320 350" />
+  <g transform="translate(0 1050)">
+    <use href="#part-0" />
+    <use href="#part-1" />
+    <use href="#part-2" />
+    <use href="#part-3" />
+    <use href="#part-4" />
+    <use href="#part-5" />
+    <use href="#part-6" />
+    <use href="#part-7" />
+    <use href="#laugh-arms" />
+    <use href="#part-11" />
+    <use href="#part-12" />
+    <use href="#part-13" />
+    <use href="#part-14" />
+    <use href="#part-15" />
+    <use href="#part-16" />
+    <use href="#part-17" />
+    <use href="#part-18" />
+    <use href="#part-19" />
+    <use href="#part-20" />
+    <use href="#part-21" />
+    <use href="#part-22" />
+    <use href="#laugh-face" />
+    <use href="#part-26" />
+  </g>
+</svg>
