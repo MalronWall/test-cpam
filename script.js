@@ -16,7 +16,8 @@ const settingsError = document.querySelector('#settings-error')
 const sequence = document.querySelector('#sequence')
 const filter = document.querySelector('#filter')
 const stars = document.querySelector('#stars')
-const mobileInput = window.matchMedia('(hover: none) and (pointer: coarse)')
+const numberForm = document.querySelector('#number-form')
+const mobileInput = window.matchMedia('(pointer: coarse)')
 const sampleSize = 100
 const laughs = ['Hihihi !', 'Ahahah !', 'Hahaha !', 'Héhéhé !', 'Hohoho !']
 
@@ -27,6 +28,11 @@ let official = false
 let delay = 0.5
 let timeout
 let pendingNumberInput = false
+let touchNumberInput = false
+let waitingForMobileValidation = false
+let mobileValidationTimeout
+let numberFocusViewportHeight = 0
+let numberKeyboardWasOpen = false
 let currentPose = 'idle'
 let currentMessage = 'À toi de jouer !'
 let laughIndex = 0
@@ -138,6 +144,8 @@ function displayNumberResult(val) {
 }
 
 function handleNumberInput() {
+  clearTimeout(mobileValidationTimeout)
+  waitingForMobileValidation = false
   pendingNumberInput = false
   clearTimeout(timeout)
   stars.replaceChildren()
@@ -169,13 +177,50 @@ function handleNumberInput() {
   timeout = setTimeout(() => displayNumberResult(val), delay * 1000)
 }
 
+function usesMobileNumberInput() {
+  return touchNumberInput || mobileInput.matches ||
+    navigator.userAgentData?.mobile === true ||
+    /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+}
+
+function rememberNumberPointer(event) {
+  touchNumberInput = event.pointerType === 'touch'
+}
+
+function getVisibleViewportHeight() {
+  const viewport = window.visualViewport
+  return viewport ? viewport.height * viewport.scale : window.innerHeight
+}
+
+function isNumberKeyboardOpen() {
+  return numberFocusViewportHeight - getVisibleViewportHeight() > 90
+}
+
+function prepareMobileNumberInput() {
+  if (!usesMobileNumberInput()) return
+
+  clearTimeout(mobileValidationTimeout)
+  clearTimeout(timeout)
+  waitingForMobileValidation = false
+  numberFocusViewportHeight = Math.max(window.innerHeight, getVisibleViewportHeight())
+  numberKeyboardWasOpen = false
+
+  if (currentPose === 'thinking') {
+    updateWizardMessage('À toi de jouer !')
+    updateWizardPose('idle')
+  }
+  stars.replaceChildren()
+}
+
 function handleNumberTyping() {
-  if (!mobileInput.matches) {
+  if (!usesMobileNumberInput()) {
     handleNumberInput()
     return
   }
 
   pendingNumberInput = true
+  waitingForMobileValidation = false
+  clearTimeout(mobileValidationTimeout)
   clearTimeout(timeout)
   stars.replaceChildren()
   error.textContent = ''
@@ -183,19 +228,74 @@ function handleNumberTyping() {
   updateWizardPose('idle')
 }
 
+function scheduleMobileNumberResult() {
+  clearTimeout(mobileValidationTimeout)
+  if (!waitingForMobileValidation || isNumberKeyboardOpen()) return
+
+  mobileValidationTimeout = setTimeout(() => {
+    if (waitingForMobileValidation && pendingNumberInput && !isNumberKeyboardOpen()) {
+      handleNumberInput()
+    }
+  }, 180)
+}
+
 function validateMobileNumberInput() {
-  if (pendingNumberInput) handleNumberInput()
+  if (!pendingNumberInput) return
+
+  waitingForMobileValidation = true
+  scheduleMobileNumberResult()
+}
+
+function submitNumberInput(event) {
+  event.preventDefault()
+  if (!usesMobileNumberInput()) return
+
+  number.blur()
+  validateMobileNumberInput()
 }
 
 function handleNumberKeyboard(event) {
-  if (mobileInput.matches && event.key === 'Enter') {
-    event.preventDefault()
-    number.blur()
+  if (usesMobileNumberInput() && event.key === 'Enter') {
+    submitNumberInput(event)
+  }
+}
+
+function handleNumberChange() {
+  if (!pendingNumberInput || !usesMobileNumberInput()) return
+
+  number.blur()
+  validateMobileNumberInput()
+}
+
+function handleKeyboardViewportResize() {
+  if (!usesMobileNumberInput()) return
+  if (document.activeElement !== number && !waitingForMobileValidation) return
+
+  if (isNumberKeyboardOpen()) {
+    numberKeyboardWasOpen = true
+    clearTimeout(mobileValidationTimeout)
+    return
+  }
+
+  if (numberKeyboardWasOpen) {
+    numberKeyboardWasOpen = false
+    if (document.activeElement === number) number.blur()
+    validateMobileNumberInput()
+  } else if (waitingForMobileValidation) {
+    scheduleMobileNumberResult()
   }
 }
 
 function fillInputWithRandomNumber() {
   number.value = getRandomInteger(min, max)
+
+  if (usesMobileNumberInput() && (document.activeElement === number || waitingForMobileValidation)) {
+    pendingNumberInput = true
+    number.blur()
+    validateMobileNumberInput()
+    return
+  }
+
   handleNumberInput()
 }
 
@@ -343,9 +443,15 @@ function closeNumberSampleDialog() {
 }
 
 wizardHitbox.addEventListener('click', makeWizardLaugh)
+number.addEventListener('pointerdown', rememberNumberPointer)
+number.addEventListener('focus', prepareMobileNumberInput)
 number.addEventListener('input', handleNumberTyping)
+number.addEventListener('change', handleNumberChange)
 number.addEventListener('blur', validateMobileNumberInput)
 number.addEventListener('keydown', handleNumberKeyboard)
+numberForm.addEventListener('submit', submitNumberInput)
+window.visualViewport?.addEventListener('resize', handleKeyboardViewportResize)
+window.addEventListener('resize', handleKeyboardViewportResize)
 document.querySelector('#random').addEventListener('click', fillInputWithRandomNumber)
 thinkingInput.addEventListener('change', updateReflectionDelayInput)
 document.querySelector('#open-settings').addEventListener('click', openSettingsDialog)

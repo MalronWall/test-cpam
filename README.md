@@ -6,7 +6,7 @@ Décompresser l'archive et ouvrir `index.html` dans un navigateur moderne. Aucun
 
 ## Utilisation
 
-- Saisir un entier ou utiliser le dé pour tirer une valeur aléatoire. Sur mobile, valider au clavier ou quitter le champ pour lancer le calcul. Sur ordinateur, le calcul se lance après la saisie.
+- Saisir un entier ou utiliser le dé pour tirer une valeur aléatoire. Sur mobile, valider au clavier ou quitter le champ pour lancer le calcul. Le temps de réflexion commence après la fermeture du clavier lorsque celle-ci est détectée. Sur ordinateur, le calcul se lance après la saisie.
 - Le magicien affiche une variante ludique des mots de l'énoncé. Les libellés officiels sont disponibles dans les paramètres.
 - Dans les paramètres, choisir les limites, le temps de réflexion (0,5 seconde par défaut) et les mots officiels. Sans temps de réflexion, le résultat est immédiat.
 - Cliquer sur la silhouette du magicien (et non autour de lui) déclenche une pose de rire pendant une seconde, avec une expression différente à chaque clic. Le magicien retrouve ensuite son message et sa pose habituels. Les multiples communs déclenchent un effet d’étoiles, même sans temps de réflexion.

@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
     <title>Test technique CPAM</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
@@ -11,6 +11,7 @@
   <body>
     <header>
       <h1>Test technique CPAM</h1>
+      <p class="signature">~ par <a href="https://www.linkedin.com/in/thibaut-tourte/" target="_blank" rel="noopener noreferrer">Thibaut TOURTE</a></p>
       <div class="toolbar">
         <button id="open-sequence" class="icon-button" aria-label="Valeurs aléatoires" title="Valeurs aléatoires">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -25,21 +26,20 @@
           </svg>
         </button>
       </div>
-      <p class="signature">~ par <a href="https://www.linkedin.com/in/thibaut-tourte/" target="_blank" rel="noopener noreferrer">Thibaut TOURTE</a></p>
     </header>
 
     <main>
       <section class="entry">
         <label for="number">Entrez une valeur de <span id="range">1 à 6457</span></label>
-        <div class="input-row">
+        <form id="number-form" class="input-row" novalidate>
           <input id="number" type="number" min="1" max="6457" step="1" inputmode="numeric" enterkeyhint="done" placeholder="Ex. 15" aria-describedby="error">
-          <button id="random" class="icon-button" title="Nombre aléatoire" aria-label="Nombre aléatoire">
+          <button id="random" type="button" class="icon-button" title="Nombre aléatoire" aria-label="Nombre aléatoire">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="4"/>
               <path d="M7 7h.01M17 7h.01M12 12h.01M7 17h.01M17 17h.01" stroke-width="3"/>
             </svg>
           </button>
-        </div>
+        </form>
         <p id="error" role="alert" class="error"></p>
       </section>
 
