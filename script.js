@@ -16,6 +16,7 @@ const settingsError = document.querySelector('#settings-error')
 const sequence = document.querySelector('#sequence')
 const filter = document.querySelector('#filter')
 const stars = document.querySelector('#stars')
+const mobileInput = window.matchMedia('(hover: none) and (pointer: coarse)')
 const sampleSize = 100
 const laughs = ['Hihihi !', 'Ahahah !', 'Hahaha !', 'Héhéhé !', 'Hohoho !']
 
@@ -25,6 +26,7 @@ let thinking = true
 let official = false
 let delay = 0.5
 let timeout
+let pendingNumberInput = false
 let currentPose = 'idle'
 let currentMessage = 'À toi de jouer !'
 let laughIndex = 0
@@ -97,7 +99,7 @@ function launchStarExplosion() {
   const startX = bounds.left + bounds.width * 279 / 320
   const startY = bounds.top + bounds.height * 69 / 350
   const colors = ['#e2a840', '#f1c96a', '#c5a5ee', '#9275c9']
-  const count = 100
+  const count = 144
 
   const fragment = document.createDocumentFragment()
 
@@ -136,6 +138,7 @@ function displayNumberResult(val) {
 }
 
 function handleNumberInput() {
+  pendingNumberInput = false
   clearTimeout(timeout)
   stars.replaceChildren()
   error.textContent = ''
@@ -164,6 +167,31 @@ function handleNumberInput() {
   updateWizardMessage('Hmm !')
   updateWizardPose('thinking')
   timeout = setTimeout(() => displayNumberResult(val), delay * 1000)
+}
+
+function handleNumberTyping() {
+  if (!mobileInput.matches) {
+    handleNumberInput()
+    return
+  }
+
+  pendingNumberInput = true
+  clearTimeout(timeout)
+  stars.replaceChildren()
+  error.textContent = ''
+  updateWizardMessage('À toi de jouer !')
+  updateWizardPose('idle')
+}
+
+function validateMobileNumberInput() {
+  if (pendingNumberInput) handleNumberInput()
+}
+
+function handleNumberKeyboard(event) {
+  if (mobileInput.matches && event.key === 'Enter') {
+    event.preventDefault()
+    number.blur()
+  }
 }
 
 function fillInputWithRandomNumber() {
@@ -300,7 +328,7 @@ function displayFilteredNumberSample() {
 
 function refreshRandomNumberSample() {
   values = generateRandomNumberSample()
-  document.querySelector('#sequence-range').textContent = `De ${min} à ${max} · Libellés de l’énoncé`
+  document.querySelector('#sequence-range').textContent = `De ${min} à ${max}`
   displayFilteredNumberSample()
 }
 
@@ -315,7 +343,9 @@ function closeNumberSampleDialog() {
 }
 
 wizardHitbox.addEventListener('click', makeWizardLaugh)
-number.addEventListener('input', handleNumberInput)
+number.addEventListener('input', handleNumberTyping)
+number.addEventListener('blur', validateMobileNumberInput)
+number.addEventListener('keydown', handleNumberKeyboard)
 document.querySelector('#random').addEventListener('click', fillInputWithRandomNumber)
 thinkingInput.addEventListener('change', updateReflectionDelayInput)
 document.querySelector('#open-settings').addEventListener('click', openSettingsDialog)
